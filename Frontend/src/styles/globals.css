@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 15% 7%;
+    --foreground: 220 15% 95%;
+    --card: 230 14% 10%;
+    --card-foreground: 220 15% 95%;
+    --popover: 230 14% 10%;
+    --popover-foreground: 220 15% 95%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 230 12% 14%;
+    --secondary-foreground: 220 15% 90%;
+    --muted: 230 12% 14%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 230 12% 16%;
+    --accent-foreground: 220 15% 95%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 230 12% 16%;
+    --input: 230 12% 16%;
+    --ring: 239 84% 67%;
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    background-color: #0E0F12;
+    color: #E4E4E7;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+}
+
+@layer components {
+  /* Minimal Flat Cards inspired by Linear and Notion */
+  .app-card,
+  .glass-card,
+  .obsidian-card {
+    background-color: #14151A;
+    border: 1px solid #23252E;
+    border-radius: var(--radius);
+  }
+
+  .interactive-card {
+    background-color: #14151A;
+    border: 1px solid #23252E;
+    border-radius: var(--radius);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .interactive-card:hover {
+    border-color: #343744;
+    background-color: #171920;
+  }
+
+  /* Calm, Solid Buttons */
+  .interactive-button,
+  .btn-primary {
+    @apply relative font-medium text-white transition-colors duration-150 active:scale-[0.98];
+    background-color: #4F46E5;
+    border-radius: 0.5rem;
+  }
+
+  .interactive-button:hover,
+  .btn-primary:hover {
+    background-color: #4338CA;
+  }
+
+  .btn-secondary {
+    @apply bg-[#1C1E26] hover:bg-[#232530] text-zinc-200 border border-[#2D303E] rounded-lg px-4 py-2 font-medium transition-colors text-sm active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply hover:bg-[#1C1E26] text-zinc-400 hover:text-zinc-200 rounded-lg px-3 py-1.5 font-medium transition-colors text-sm;
+  }
+
+  /* Minimal Badges */
+  .badge-neutral {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium text-zinc-300 bg-zinc-800/60 border border-zinc-700/50;
+  }
+
+  .badge-indigo {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium text-indigo-300 bg-indigo-500/10 border border-indigo-500/20;
+  }
+
+  .badge-emerald {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium text-emerald-300 bg-emerald-500/10 border border-emerald-500/20;
+  }
+
+  .badge-amber {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium text-amber-300 bg-amber-500/10 border border-amber-500/20;
+  }
+}
+
+/* Crisp, Clean Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #282A35;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3B3E4E;
+}
+
+.glass-panel {
+  background: rgba(17, 24, 39, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-nav {
+  background: rgba(11, 15, 23, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.35);
+  border-radius: 9999px;
+}
