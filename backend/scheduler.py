@@ -510,14 +510,17 @@ def generate_smart_timetable(user_id: str) -> Dict:
 
 # Test function
 if __name__ == "__main__":
-    # Test with a sample user ID
-    test_user_id = "088f7a98-e77c-45e0-9a65-859959a2434d"
+    # Run only when an explicit test account is configured.
+    import os
+    test_user_id = os.getenv("PHOENIX_TEST_USER_ID")
+    if not test_user_id:
+        raise SystemExit("Set PHOENIX_TEST_USER_ID to a test account UUID before running scheduler.py directly.")
     try:
         result = generate_smart_timetable(test_user_id)
-        print("✅ Timetable generated successfully!")
+        print("Timetable generated successfully!")
         print(f"Result: {result}")
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"Error: {e}")
 
 
 
