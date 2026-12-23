@@ -1,13 +1,7 @@
 import uuid
-from supabase import create_client, Client
+import os
 import random
-
-# -------------------------
-# Supabase Setup
-# -------------------------
-SUPABASE_URL = "https://gsabsxqojtybzglwdgov.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdzYWJzeHFvanR5YnpnbHdkZ292Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NzE1MjI2NywiZXhwIjoyMDcyNzI4MjY3fQ.vbUdtB5B_88TuvKCAy4cvUYzmzOky6gDP9KvuD3A3Mc"   # service_role key use karna
-supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+from database import supabase_admin as supabase
 
 DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
 PERIODS = 6   # har din 6 periods
@@ -160,5 +154,7 @@ def generate_timetable(user_id: str):
 # Run
 # -------------------------
 if __name__ == "__main__":
-    USER_ID = "088f7a98-e77c-45e0-9a65-859959a2434d"
-    generate_timetable(USER_ID)
+    user_id = os.getenv("SUPABASE_USER_ID")
+    if not user_id:
+        raise SystemExit("Set SUPABASE_USER_ID in the environment before running solver.py directly.")
+    generate_timetable(user_id)

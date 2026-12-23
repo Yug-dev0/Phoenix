@@ -5,11 +5,14 @@ Simple test script for the timetable generator
 
 import requests
 import json
+import os
 
 # Test configuration
 # BASE_URL = "http://localhost:8000"
 BASE_URL = "https://the-pheonix-mibx.vercel.app/"
-USER_ID = "088f7a98-e77c-45e0-9a65-859959a2434d"
+USER_ID = os.getenv("PHOENIX_TEST_USER_ID")
+if not USER_ID:
+    raise SystemExit("Set PHOENIX_TEST_USER_ID to a test account UUID before running this script.")
 
 def test_generator_config():
     """Test the generator configuration endpoint"""
