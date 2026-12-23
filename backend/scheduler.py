@@ -594,7 +594,7 @@ if __name__ == "__main__":
 # @app.post("/setup_sample_data")
 # async def setup_sample_data(request: dict):
 #     """Set up sample data for testing the timetable generator"""
-#     user_id = request.get("user_id", "088f7a98-e77c-45e0-9a65-859959a2434d")
+#     user_id = request.get("user_id")
     
 #     try:
 #         # Sample subjects
